@@ -2,8 +2,6 @@
 
 Monorepo release orchestration built on [@semantic-release/core](https://github.com/semantic-release/semantic-release/tree/master/core).
 
-Status: beta.
-
 This package runs release planning and execution across workspace packages while preserving package dependency order.
 
 ## Usage (Recommended)
@@ -46,15 +44,15 @@ Set these only in workspace/root config. Do not set them in package-level config
 ```js
 // release.config.mjs (workspace/root)
 export default {
-	branches: ["main"],
-	plugins: [
-		"@semantic-release/commit-analyzer",
-		"@semantic-release/release-notes-generator",
-		"@semantic-release/npm",
-		"@semantic-release/github",
-	],
-	tagFormat: "${name}@${version}",
-	discoverPackages: true,
+  branches: ["main"],
+  plugins: [
+    "@semantic-release/commit-analyzer",
+    "@semantic-release/release-notes-generator",
+    "@semantic-release/npm",
+    "@semantic-release/github",
+  ],
+  tagFormat: "${name}@${version}",
+  discoverPackages: true,
 };
 ```
 
@@ -65,29 +63,29 @@ Use this when you want full control over package order and per-package overrides
 ```js
 // release.config.mjs (workspace/root)
 export default {
-	branches: ["main"],
-	plugins: [
-		"@semantic-release/commit-analyzer",
-		"@semantic-release/release-notes-generator",
-		"@semantic-release/npm",
-		"@semantic-release/github",
-	],
-	packages: [
-		{
-			name: "@acme/a",
-			path: "packages/a",
-			dependsOn: [],
-		},
-		{
-			name: "@acme/b",
-			path: "packages/b",
-			dependsOn: ["@acme/a"],
-			release: true,
-			tagFormat: "${name}-v${version}",
-			plugins: ["@semantic-release/commit-analyzer"],
-			baseConfig: "@acme/semantic-release-config",
-		},
-	],
+  branches: ["main"],
+  plugins: [
+    "@semantic-release/commit-analyzer",
+    "@semantic-release/release-notes-generator",
+    "@semantic-release/npm",
+    "@semantic-release/github",
+  ],
+  packages: [
+    {
+      name: "@acme/a",
+      path: "packages/a",
+      dependsOn: [],
+    },
+    {
+      name: "@acme/b",
+      path: "packages/b",
+      dependsOn: ["@acme/a"],
+      release: true,
+      tagFormat: "${name}-v${version}",
+      plugins: ["@semantic-release/commit-analyzer"],
+      baseConfig: "@acme/semantic-release-config",
+    },
+  ],
 };
 ```
 
@@ -98,10 +96,10 @@ Package-level semantic-release config can still be used for package-specific beh
 ```js
 // packages/a/release.config.mjs
 export default {
-	plugins: [
-		"@semantic-release/commit-analyzer",
-		"@semantic-release/release-notes-generator",
-	],
+  plugins: [
+    "@semantic-release/commit-analyzer",
+    "@semantic-release/release-notes-generator",
+  ],
 };
 ```
 
@@ -153,35 +151,35 @@ Example package-local config (inside `packages/a/release.config.mjs`):
 
 ```js
 export default {
-	plugins: [
-		"@semantic-release/commit-analyzer",
-		"@semantic-release/release-notes-generator",
-		[
-			"@semantic-release/changelog",
-			{
-				changelogFile: "CHANGELOG.md",
-			},
-		],
-		[
-			"@semantic-release/npm",
-			{
-				pkgRoot: ".",
-			},
-		],
-		[
-			"@semantic-release/git",
-			{
-				assets: ["CHANGELOG.md", "package.json"],
-				message: "chore(release): ${nextRelease.gitTag} [skip ci]",
-			},
-		],
-		[
-			"@semantic-release/github",
-			{
-				assets: ["dist/**"],
-			},
-		],
-	],
+  plugins: [
+    "@semantic-release/commit-analyzer",
+    "@semantic-release/release-notes-generator",
+    [
+      "@semantic-release/changelog",
+      {
+        changelogFile: "CHANGELOG.md",
+      },
+    ],
+    [
+      "@semantic-release/npm",
+      {
+        pkgRoot: ".",
+      },
+    ],
+    [
+      "@semantic-release/git",
+      {
+        assets: ["CHANGELOG.md", "package.json"],
+        message: "chore(release): ${nextRelease.gitTag} [skip ci]",
+      },
+    ],
+    [
+      "@semantic-release/github",
+      {
+        assets: ["dist/**"],
+      },
+    ],
+  ],
 };
 ```
 
@@ -189,25 +187,25 @@ Example explicit `packages[]` per-package plugin override:
 
 ```js
 export default {
-	branches: ["main"],
-	plugins: [
-		"@semantic-release/commit-analyzer",
-		"@semantic-release/release-notes-generator",
-		"@semantic-release/npm",
-		"@semantic-release/github",
-	],
-	packages: [
-		{
-			name: "@acme/a",
-			path: "packages/a",
-			plugins: [
-				"@semantic-release/commit-analyzer",
-				"@semantic-release/release-notes-generator",
-				["@semantic-release/npm", { pkgRoot: "." }],
-				["@semantic-release/github", { assets: ["dist/**"] }],
-			],
-		},
-	],
+  branches: ["main"],
+  plugins: [
+    "@semantic-release/commit-analyzer",
+    "@semantic-release/release-notes-generator",
+    "@semantic-release/npm",
+    "@semantic-release/github",
+  ],
+  packages: [
+    {
+      name: "@acme/a",
+      path: "packages/a",
+      plugins: [
+        "@semantic-release/commit-analyzer",
+        "@semantic-release/release-notes-generator",
+        ["@semantic-release/npm", { pkgRoot: "." }],
+        ["@semantic-release/github", { assets: ["dist/**"] }],
+      ],
+    },
+  ],
 };
 ```
 
@@ -326,8 +324,8 @@ The default export runs monorepo release orchestration programmatically.
 import releaseMonorepo from "@babblebey/monorepo-semantic-release";
 
 const result = await releaseMonorepo({
-	dryRun: true,
-	branches: ["main"],
+  dryRun: true,
+  branches: ["main"],
 });
 ```
 
